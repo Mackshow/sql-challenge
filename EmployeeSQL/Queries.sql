@@ -2,8 +2,7 @@
 SELECT emp.emp_no, emp.last_name, emp.first_name, emp.sex, sal.salary
 FROM employees emp
 JOIN salaries sal
-ON emp.emp_no = sal.emp_no
-LIMIT 1000;
+ON emp.emp_no = sal.emp_no;
 
 --List first name, last name, and hire date for employees who were hired in 1986.
 SELECT first_name, last_name, hire_date 
@@ -23,14 +22,13 @@ ORDER BY dept.dept_name ASC;
 
 --List the department number for each employee along with that employee’s employee number,
 --last name, first name, and department name.
-SELECT emp.emp_no, emp.last_name, emp.first_name, dept.dept_name
+SELECT emp.emp_no, emp.last_name, emp.first_name, dept.dept_no, dept.dept_name
 FROM employees emp
 JOIN dept_emp de 
 ON emp.emp_no = de.emp_no
 JOIN departments dept
 ON dept.dept_no = de.dept_no
-ORDER BY dept.dept_name ASC
-LIMIT 1000;
+ORDER BY dept.dept_name ASC;
 
 --List first name, last name, and sex of each employee whose first name is Hercules
 --and whose last name begins with the letter B.
